@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juh Studio Hair - Transforme seu Visual</title>
+    <meta name="description" content="13 anos de experiência trazendo amor, cuidado e inovação para o seu cabelo. Especialistas em mechas, coloração, tratamentos e relaxamento.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        :root {
+            --primary: #75233D;
+            --secondary: #C9797A;
+            --accent: #8C4646;
+            --background: #FFFFFF;
+            --foreground: #3a1c23;
+            --muted: #f9f5f6;
+            --muted-foreground: #6b5b5e;
+            --border: #e0d8d9;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--foreground);
+        }
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+        .bg-primary { background-color: var(--primary); }
+        .text-primary { color: var(--primary); }
+        .bg-secondary { background-color: var(--secondary); }
+        .text-secondary { color: var(--secondary); }
+        .bg-accent { background-color: var(--accent); }
+        .text-accent { color: var(--accent); }
+        .bg-muted { background-color: var(--muted); }
+        .text-muted-foreground { color: var(--muted-foreground); }
+        .border-border { border-color: var(--border); }
+
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Lightbox Styles */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        .lightbox.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .lightbox img {
+            max-width: 90%;
+            max-height: 85%;
+            border-radius: 8px;
+            box-shadow: 0 0 40px rgba(0,0,0,0.5);
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        /* Accordion Styles */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out;
+        }
+
+        .accordion-arrow {
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .accordion-item.active .accordion-arrow {
+            transform: rotate(180deg);
+        }
+        
+        /* Spinner */
+        .spinner {
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border-left-color: var(--primary);
+            animation: spin 1s ease infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive Map */
+        .map-container {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            padding-top: 75%; /* 4:3 Aspect Ratio */
+            border-radius: 1rem;
+        }
+        .map-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+    </style>
+</head>
+<body class="bg-background">
+
+    <!-- Header -->
+    <header id="header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white/90 backdrop-blur-md shadow-sm">
+        <div class="container mx-auto px-4">
+            <nav class="flex justify-between items-center py-3">
+                <a href="#inicio">
+                    <img id="logo" src="https://i.postimg.cc/RhWZNsMV/upscalemedia-transformed-1.png" alt="Juh Studio Hair Logo" class="h-16 transition-all duration-300">
+                </a>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#sobre" class="font-semibold hover:text-primary transition-colors">Sobre</a>
+                    <a href="#servicos" class="font-semibold hover:text-primary transition-colors">Serviços</a>
+                    <a href="#resultados" class="font-semibold hover:text-primary transition-colors">Resultados</a>
+                    <a href="#filiais" class="font-semibold hover:text-primary transition-colors">Filiais</a>
+                    <a href="https://wa.me/5521987542632?text=Oi%20Juh!%20Quero%20agendar%20um%20horário" target="_blank" rel="noopener noreferrer" class="bg-primary text-white px-6 py-2 rounded-full font-semibold hover:bg-opacity-90 transition-all shadow-md">
+                        Agendar
+                    </a>
+                </div>
+                <button id="mobile-menu-button" class="md:hidden">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </nav>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden">
+            <a href="#sobre" class="block py-2 px-4 text-sm hover:bg-muted">Sobre</a>
+            <a href="#servicos" class="block py-2 px-4 text-sm hover:bg-muted">Serviços</a>
+            <a href="#resultados" class="block py-2 px-4 text-sm hover:bg-muted">Resultados</a>
+            <a href="#filiais" class="block py-2 px-4 text-sm hover:bg-muted">Filiais</a>
+            <a href="https://wa.me/5521987542632?text=Oi%20Juh!%20Quero%20agendar%20um%20horário" target="_blank" rel="noopener noreferrer" class="block py-3 px-4 text-center bg-primary text-white font-semibold">Agendar Agora</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="inicio" class="min-h-screen bg-cover bg-center flex items-center justify-center text-white relative" style="background-image: url('https://i.postimg.cc/C52d7yvq/Whats-App-Image-2025-08-12-at-17-23-30-2.jpg');">
+            <div class="absolute inset-0 bg-black/60"></div>
+            <div class="container mx-auto px-4 text-center relative z-10">
+                <h1 class="font-display text-5xl md:text-7xl font-bold leading-tight">Realce a beleza que já existe em você.</h1>
+                <p class="mt-4 text-lg md:text-xl max-w-2xl mx-auto">Especialista em transformações que elevam sua autoestima. Descubra sua melhor versão no Juh.StudioHair.</p>
+                <div class="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="https://wa.me/5521987542632?text=Oi%20Juh!%20Quero%20agendar%20um%20horário" target="_blank" rel="noopener noreferrer" class="bg-primary text-white px-8 py-3 rounded-full font-semibold hover:bg-opacity-90 transition-transform hover:scale-105 shadow-lg">
+                        Agendar no WhatsApp
+                    </a>
+                    <a href="#servicos" class="bg-white/25 border-2 border-white/80 backdrop-blur-sm text-white px-8 py-3 rounded-full font-semibold hover:bg-white/30 transition-all hover:scale-105 shadow-lg">
+                        Ver Serviços
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="sobre" class="py-20">
+            <div class="container mx-auto px-4">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div class="rounded-2xl overflow-hidden shadow-xl">
+                        <img src="https://i.postimg.cc/pXgpnH5N/Whats-App-Image-2025-08-12-at-17-23-30-1.jpg" alt="Juliana, fundadora do Juh Studio Hair" class="w-full h-full object-cover">
+                    </div>
+                    <div class="space-y-6">
+                        <h2 class="font-display text-4xl lg:text-5xl font-bold text-primary">OLÁ, MARAVILHOSA!</h2>
+                        <p class="text-lg text-muted-foreground leading-relaxed">
+                            Para você, diva que tá chegando agora... quero me apresentar!
+                        </p>
+                        <p class="text-lg text-muted-foreground leading-relaxed">
+                            Estou a 13 anos neste mercado trazendo amor, cuidado e muita inovação. Agora, escrevo uma nova história onde vocês são minhas protagonistas! Aqui dedico todo meu esforço e empenho para continuar entregando resultados de excelência a vocês! 
+                        </p>
+                        <p class="text-lg text-muted-foreground leading-relaxed">
+                            Aqui, você vai ter todas as informações que precisa saber sobre os meus serviços e valores da forma mais simples e explicativa possível. Será um prazer atender você!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- CTA Section 1 -->
+        <section class="bg-secondary">
+            <div class="container mx-auto px-4 py-12 text-center">
+                <h2 class="font-display text-3xl font-bold text-white mb-4">Pronta para sua transformação?</h2>
+                <p class="text-white/80 mb-6 max-w-2xl mx-auto">Agende seu horário e venha viver uma experiência de beleza e bem-estar.</p>
+                <a href="https://wa.me/5521987542632?text=Oi%20Juh!%20Quero%20agendar%20um%20horário" target="_blank" rel="noopener noreferrer" class="bg-white text-primary px-8 py-3 rounded-full font-bold hover:bg-gray-200 transition-transform hover:scale-105 shadow-lg">
+                    Agendar Agora
+                </a>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="servicos" class="py-20 bg-muted">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16 max-w-3xl mx-auto">
+                    <h2 class="font-display text-4xl lg:text-5xl font-bold text-foreground">Nossos Serviços</h2>
+                    <p class="mt-4 text-lg text-muted-foreground">Técnicas modernas e produtos de alta qualidade para um resultado impecável.</p>
+                </div>
+
+                <!-- Gemini Virtual Consultant -->
+                <div class="max-w-4xl mx-auto bg-white p-8 rounded-2xl shadow-lg border border-border mb-12">
+                    <h3 class="font-display text-3xl font-bold text-primary text-center">Consultor Virtual ✨</h3>
+                    <p class="text-center text-muted-foreground mt-2 mb-6">Não sabe qual serviço escolher? Descreva seu cabelo e seus objetivos, e nossa IA recomendará o tratamento ideal para você!</p>
+                    <textarea id="hair-description" class="w-full p-4 border border-border rounded-lg focus:ring-2 focus:ring-primary focus:outline-none transition" rows="4" placeholder="Ex: Meu cabelo é cacheado, está seco e com frizz. Quero mais definição e brilho."></textarea>
+                    <button id="get-recommendation-btn" class="mt-4 w-full bg-primary text-white px-8 py-3 rounded-full font-semibold hover:bg-opacity-90 transition-all shadow-md flex items-center justify-center">
+                        Obter Recomendação
+                    </button>
+                    <div id="recommendation-result" class="mt-6"></div>
+                </div>
+
+                <div class="max-w-4xl mx-auto space-y-4 services-container">
+                    <!-- Service Accordion will be generated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Gallery Section -->
+        <section id="resultados" class="py-20">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16 max-w-3xl mx-auto">
+                    <h2 class="font-display text-4xl lg:text-5xl font-bold text-foreground">Resultados que Inspiram</h2>
+                    <p class="mt-4 text-lg text-muted-foreground">Confira algumas das transformações que amamos criar.</p>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 gallery-container">
+                    <!-- Gallery images will be generated by JS -->
+                </div>
+            </div>
+        </section>
+        
+        <!-- Lightbox container -->
+        <div id="lightbox" class="lightbox">
+            <span class="lightbox-close">&times;</span>
+            <img class="lightbox-content" id="lightbox-img" alt="Resultado do salão Juh Studio Hair">
+        </div>
+
+        <!-- Branches Section -->
+        <section id="filiais" class="py-20 bg-muted">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16 max-w-3xl mx-auto">
+                    <h2 class="font-display text-4xl lg:text-5xl font-bold text-foreground">Nossas Filiais</h2>
+                    <p class="mt-4 text-lg text-muted-foreground">Duas localidades para te atender com o máximo de conforto e conveniência.</p>
+                </div>
+                <div class="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto items-start branches-container">
+                    <!-- Branch Cards and Maps will be generated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section 2 -->
+        <section class="bg-primary">
+             <div class="container mx-auto px-4 py-16 text-center">
+                <h2 class="font-display text-3xl font-bold text-white mb-4">Siga nosso trabalho de perto!</h2>
+                <p class="text-white/80 mb-8 max-w-2xl mx-auto">Acompanhe as últimas novidades, transformações e dicas no nosso Instagram.</p>
+                <a href="https://www.instagram.com/juh.studiohair/" target="_blank" rel="noopener noreferrer" class="bg-white text-primary px-8 py-3 rounded-full font-bold hover:bg-gray-200 transition-transform hover:scale-105 shadow-lg inline-flex items-center">
+                    <svg class="w-6 h-6 mr-3" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.07 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6 6 0 100 12 6 6 0 000-12zm0 10a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.88 1.44 1.44 0 000-2.88z"/></svg>
+                    Ver no Instagram
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-white">
+        <div class="container mx-auto px-4 py-12">
+            <div class="grid md:grid-cols-3 gap-8 text-center md:text-left">
+                <div>
+                    <h3 class="font-display text-xl font-bold mb-4">Navegação</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#inicio" class="text-white/80 hover:text-white transition-colors">Início</a></li>
+                        <li><a href="#sobre" class="text-white/80 hover:text-white transition-colors">Sobre</a></li>
+                        <li><a href="#servicos" class="text-white/80 hover:text-white transition-colors">Serviços</a></li>
+                        <li><a href="#resultados" class="text-white/80 hover:text-white transition-colors">Resultados</a></li>
+                        <li><a href="#filiais" class="text-white/80 hover:text-white transition-colors">Filiais</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-display text-xl font-bold mb-4">Contato</h3>
+                    <address class="not-italic text-white/80 text-sm space-y-2">
+                        <p><a href="tel:+5521987542632" class="hover:text-white transition-colors">(21) 98754-2632</a></p>
+                        <p><a href="mailto:contato@juhstudiohair.com" class="hover:text-white transition-colors">contato@juhstudiohair.com</a></p>
+                    </address>
+                     <div class="flex space-x-4 mt-4 justify-center md:justify-start">
+                        <a href="#" aria-label="Facebook" class="text-white/80 hover:text-white transition-colors">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" clip-rule="evenodd" /></svg>
+                        </a>
+                        <a href="https://www.instagram.com/juh.studiohair/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="text-white/80 hover:text-white transition-colors">
+                             <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.07 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6 6 0 100 12 6 6 0 000-12zm0 10a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.88 1.44 1.44 0 000-2.88z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="text-center md:text-right">
+                    <p class="text-white/80 text-sm">13 anos transformando vidas através da beleza. Cuidado profissional, resultados excepcionais.</p>
+                </div>
+            </div>
+            <div class="mt-8 pt-8 border-t border-white/10 text-center text-sm text-white/50">
+                <p>&copy; ${new Date().getFullYear()} Juh.StudioHair. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/5521987542632?text=Oi%20Juh!%20Quero%20agendar%20um%20horário" target="_blank" rel="noopener noreferrer" aria-label="Agendar no WhatsApp" class="fixed bottom-6 right-6 w-20 h-20 rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform z-50">
+        <img src="https://static.vecteezy.com/system/resources/previews/018/930/564/non_2x/whatsapp-logo-whatsapp-icon-whatsapp-transparent-free-png.png" alt="WhatsApp" class="w-full h-full rounded-full">
+    </a>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // --- DATA ---
+            const siteData = {
+                services: [
+                    { category: "Coloração & Tonalização", items: [ { name: "Curta", price: "86,00" }, { name: "Média", price: "96,00" }, { name: "Longa", price: "106,00" }, { name: "Extra Longa", price: "116,00" }, { name: "Aplicação de Coloração", price: "60,00" }, { name: "Secagem com Difusor", price: "60,00" } ] },
+                    { category: "Tratamentos Individuais", items: [ { name: "Cronograma Convencional", price: "60,00" }, { name: "Ozônio", price: "70,00" }, { name: "Nano", price: "70,00" }, { name: "Liberé", price: "70,00" }, { name: "Terapia Capilar", price: "80,00" }, { name: "Blend de Óleos", price: "80,00" }, { name: "Power Full", price: "80,00" }, { name: "Longs Hair", price: "80,00" } ] },
+                    { category: "Pacotes de Tratamento (4 sessões)", items: [ { name: "Convencional", price: "210,00" }, { name: "Ozônio", price: "250,00" }, { name: "Nano", price: "250,00" }, { name: "Liberé", price: "250,00" }, { name: "Terapia Capilar", price: "290,00" }, { name: "Blend de Óleos", price: "290,00" }, { name: "Power Full", price: "290,00" }, { name: "Longs Hair", price: "290,00" } ] },
+                    { category: "Relaxamento", items: [ { name: "Relaxante", price: "105,00" }, { name: "Soltura", price: "105,00" }, { name: "Relaxante + Tratamento", price: "140,00" }, { name: "Soltura + Tratamento", price: "140,00" } ] },
+                    { category: "Mechas", items: [ { name: "Curtas", price: "400,00" }, { name: "Média", price: "500,00" }, { name: "Longa", price: "600,00" }, { name: "Extra Longa", price: "700,00" } ], note: "Inclui tratamento e finalização." },
+                    { category: "Corte & Design", items: [ { name: "Corte", price: "80,00" }, { name: "Designer de Sobrancelhas", price: "40,00" }, { name: "Designer com Henna", price: "45,00" }, { name: "Corte + Secagem", price: "100,00" } ] }
+                ],
+                gallery: [
+                    "https://i.postimg.cc/6qpYRZSQ/Whats-App-Image-2025-08-12-at-17-46-13.jpg", "https://i.postimg.cc/26mHkM7h/Whats-App-Image-2025-08-12-at-17-46-14.jpg", "https://i.postimg.cc/xCR6c567/Whats-App-Image-2025-08-12-at-17-46-14-1.jpg", "https://i.postimg.cc/R0wsz4Kv/Whats-App-Image-2025-08-12-at-17-46-14-2.jpg", "https://i.postimg.cc/BnrYyX8h/Whats-App-Image-2025-08-12-at-17-46-14-3.jpg", "https://i.postimg.cc/9QRgJGfR/Whats-App-Image-2025-08-12-at-17-46-15.jpg", "https://i.postimg.cc/15YYGWy1/Whats-App-Image-2025-08-12-at-17-46-15-1.jpg", "https://i.postimg.cc/3r1qR86R/Whats-App-Image-2025-08-12-at-17-46-15-2.jpg", "https://i.postimg.cc/vT02Sh99/Whats-App-Image-2025-08-12-at-17-46-15-3.jpg", "https://i.postimg.cc/ZYwfmfBv/Whats-App-Image-2025-08-12-at-17-46-16.jpg", "https://i.postimg.cc/hvZM0jW1/Whats-App-Image-2025-08-12-at-17-46-16-1.jpg", "https://i.postimg.cc/jSgFJqvs/image.png"
+                ],
+                branches: [
+                    { name: "Filial Méier", address: "Rua Arquias Cordeiro, 296, Méier, Rio de Janeiro - RJ", schedule: "Quinta a Sábado", hours: "08:00 às 18:00", mapEmbed: `https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3675.304057364208!2d-43.2769227!3d-22.9021533!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x997d2c389e2c21%3A0x6c9a7118568d0283!2sJuliana%20Gon%C3%A7alves%20Studio%20Hair!5e0!3m2!1spt-BR!2sbr!4v1755117798105!5m2!1spt-BR!2sbr` },
+                    { name: "Filial Piabetá", address: "Avenida Robertinho, 1004, Piabetá, Magé - RJ", schedule: "Segunda a Quarta", hours: "08:00 às 18:00", mapEmbed: `https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3683.4690025122372!2d-43.195448924698844!3d-22.598954979472985!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x990a6a427553b9%3A0x6261bb4b81097654!2sAv.%20Robertinho%2C%201004%20-%20Jardim%20Nazareno%2C%20Mag%C3%A9%20-%20RJ%2C%2025936-110!5e0!3m2!1spt-BR!2sbr!4v1755118027468!5m2!1spt-BR!2sbr` }
+                ]
+            };
+
+            // --- RENDER FUNCTIONS ---
+            function renderServices() {
+                const container = document.querySelector('.services-container');
+                if (!container) return;
+                container.innerHTML = siteData.services.map(category => `
+                    <div class="accordion-item bg-white rounded-2xl shadow-lg overflow-hidden border border-border">
+                        <div class="accordion-header flex justify-between items-center p-6 cursor-pointer">
+                            <h3 class="font-display text-2xl font-bold text-primary">${category.category}</h3>
+                            <svg class="accordion-arrow w-6 h-6 text-primary transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="px-6 pb-6 pt-0">
+                                <ul class="space-y-3">
+                                    ${category.items.map(item => `
+                                        <li class="flex justify-between items-baseline border-b border-dashed border-border/70 pb-2">
+                                            <span class="text-foreground mr-4">${item.name}</span>
+                                            <span class="font-semibold text-primary whitespace-nowrap">R$ ${item.price}</span>
+                                        </li>
+                                    `).join('')}
+                                </ul>
+                                ${category.note ? `<p class="text-xs text-muted-foreground mt-4 italic">*${category.note}</p>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            function renderGallery() {
+                const container = document.querySelector('.gallery-container');
+                if (!container) return;
+                container.innerHTML = siteData.gallery.map(src => `
+                    <div class="aspect-square bg-muted rounded-lg overflow-hidden cursor-pointer transition-transform hover:scale-105 shadow-md">
+                        <img src="${src}" alt="Resultado de cabelo no Juh Studio Hair" loading="lazy" class="w-full h-full object-cover gallery-img">
+                    </div>
+                `).join('');
+            }
+
+            function renderBranches() {
+                const container = document.querySelector('.branches-container');
+                if (!container) return;
+                container.innerHTML = siteData.branches.map(branch => `
+                    <div class="space-y-6">
+                        <div class="bg-white rounded-2xl p-8 shadow-lg text-center transition-shadow hover:shadow-xl">
+                            <h3 class="font-display text-2xl font-bold text-primary">${branch.name}</h3>
+                            <p class="font-semibold text-accent my-2">${branch.schedule}: ${branch.hours}</p>
+                            <p class="text-muted-foreground">${branch.address.replace(/,([^,]*)$/, '<br>$1')}</p>
+                        </div>
+                        <div class="map-container shadow-lg">
+                           <iframe src="${branch.mapEmbed}" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            
+            // --- GEMINI API FUNCTION ---
+            async function getHairRecommendation(description) {
+                const resultDiv = document.getElementById('recommendation-result');
+                const button = document.getElementById('get-recommendation-btn');
+                
+                button.disabled = true;
+                resultDiv.innerHTML = '<div class="flex justify-center"><div class="spinner"></div></div>';
+
+                const allServices = siteData.services.map(cat => 
+                    `Categoria: ${cat.category}\n` + cat.items.map(item => `- ${item.name}: R$ ${item.price}`).join('\n')
+                ).join('\n\n');
+
+                const prompt = `
+                    Você é uma especialista em cabelos do salão Juh Studio Hair. 
+                    Um cliente descreveu o cabelo da seguinte forma: "${description}".
+                    
+                    Com base na descrição do cliente e na lista de serviços disponíveis abaixo, recomende de 1 a 3 serviços que seriam ideais para ele/ela.
+                    
+                    Lista de Serviços:
+                    ${allServices}
+
+                    Para cada serviço recomendado, explique brevemente (em uma frase) por que ele é uma boa escolha para as necessidades do cliente.
+                    
+                    Responda em formato JSON, seguindo este schema:
+                    {
+                      "recommendations": [
+                        {
+                          "serviceName": "string",
+                          "reason": "string"
+                        }
+                      ]
+                    }
+                `;
+
+                try {
+                    let chatHistory = [{ role: "user", parts: [{ text: prompt }] }];
+                    const payload = { 
+                        contents: chatHistory,
+                        generationConfig: {
+                            responseMimeType: "application/json",
+                        }
+                    };
+                    const apiKey = ""; 
+                    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+                    
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`API error: ${response.statusText}`);
+                    }
+
+                    const result = await response.json();
+                    
+                    if (result.candidates && result.candidates[0].content && result.candidates[0].content.parts[0]) {
+                        const jsonText = result.candidates[0].content.parts[0].text;
+                        const parsedJson = JSON.parse(jsonText);
+                        
+                        if (parsedJson.recommendations && parsedJson.recommendations.length > 0) {
+                            resultDiv.innerHTML = `
+                                <h4 class="font-display text-xl font-bold text-foreground mb-4">Nossa Sugestão Para Você:</h4>
+                                <div class="space-y-4">
+                                    ${parsedJson.recommendations.map(rec => `
+                                        <div class="bg-muted p-4 rounded-lg border-l-4 border-primary">
+                                            <p class="font-semibold text-primary">${rec.serviceName}</p>
+                                            <p class="text-muted-foreground text-sm mt-1">${rec.reason}</p>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            `;
+                        } else {
+                             resultDiv.innerHTML = '<p class="text-center text-muted-foreground">Não consegui encontrar uma recomendação. Tente descrever seu cabelo de outra forma.</p>';
+                        }
+                    } else {
+                        throw new Error("Resposta da API inválida.");
+                    }
+
+                } catch (error) {
+                    console.error("Error calling Gemini API:", error);
+                    resultDiv.innerHTML = '<p class="text-center text-red-600">Ocorreu um erro ao buscar sua recomendação. Por favor, tente novamente.</p>';
+                } finally {
+                    button.disabled = false;
+                }
+            }
+
+
+            // --- EVENT LISTENERS ---
+            // Header scroll effect
+            const header = document.getElementById('header');
+            const logo = document.getElementById('logo');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('shadow-xl');
+                    logo.classList.replace('h-16', 'h-14');
+                } else {
+                    header.classList.remove('shadow-xl');
+                    logo.classList.replace('h-14', 'h-16');
+                }
+            });
+
+            // Mobile menu toggle
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            mobileMenu.addEventListener('click', (e) => {
+                if (e.target.tagName === 'A') mobileMenu.classList.add('hidden');
+            });
+
+            // Accordion functionality
+            document.querySelector('.services-container').addEventListener('click', function(e) {
+                const header = e.target.closest('.accordion-header');
+                if (!header) return;
+                const item = header.parentElement;
+                const content = item.querySelector('.accordion-content');
+                
+                const isActive = item.classList.contains('active');
+
+                // Close all items
+                this.querySelectorAll('.accordion-item').forEach(otherItem => {
+                    otherItem.classList.remove('active');
+                    otherItem.querySelector('.accordion-content').style.maxHeight = '0';
+                });
+
+                // Open the clicked one if it wasn't already active
+                if (!isActive) {
+                    item.classList.add('active');
+                    content.style.maxHeight = content.scrollHeight + 'px';
+                }
+            });
+
+            // Lightbox functionality
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const galleryContainer = document.querySelector('.gallery-container');
+
+            galleryContainer.addEventListener('click', e => {
+                const img = e.target.closest('.gallery-img');
+                if (img) {
+                    lightbox.classList.add('active');
+                    lightboxImg.src = img.src;
+                }
+            });
+
+            lightbox.addEventListener('click', e => {
+                if (e.target === lightbox || e.target.classList.contains('lightbox-close')) {
+                    lightbox.classList.remove('active');
+                }
+            });
+
+            // Gemini Consultant Button
+            document.getElementById('get-recommendation-btn').addEventListener('click', () => {
+                const description = document.getElementById('hair-description').value;
+                if (description.trim()) {
+                    getHairRecommendation(description);
+                } else {
+                    document.getElementById('recommendation-result').innerHTML = '<p class="text-center text-red-600">Por favor, descreva o seu cabelo primeiro.</p>';
+                }
+            });
+
+            // --- INITIAL RENDER ---
+            renderServices();
+            renderGallery();
+            renderBranches();
+        });
+    </script>
+
+</body>
+</html>
